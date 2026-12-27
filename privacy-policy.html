@@ -22,50 +22,64 @@
     </style>
   </head>
   <body>
+    <p class="muted">
+      <a href="index.html">Home</a> &middot;
+      <a href="terms-of-service.html">Terms of Service</a>
+    </p>
+
     <!-- ================= ภาษาไทย ================= -->
     <h1>นโยบายความเป็นส่วนตัว</h1>
-    <p class="muted">มีผลบังคับใช้: 6 กรกฎาคม 2026</p>
+    <p class="muted">มีผลบังคับใช้: 6 กรกฎาคม 2026 &middot; อัปเดตล่าสุด: 27 ธันวาคม 2026</p>
 
     <p>
-      เครื่องมือ <strong>ShopCut Auto Post</strong> และ
-      <strong>Macraft Auto Post</strong> ("แอป") เป็นเครื่องมือส่วนตัวที่ผู้ดูแลเพจ
-      ใช้สำหรับสร้างและเผยแพร่โพสต์แนะนำสินค้าขึ้นเพจ Facebook ของผู้ดูแลเอง
+      เครื่องมือ <strong>ShopCut</strong> (<strong>ShopCut Auto Post / ShopCut Studio</strong>)
+      และ <strong>Macraft Auto Post</strong> ("แอป") เป็นเครื่องมือส่วนตัวบนเดสก์ท็อป
+      ที่ผู้ดูแลและทีมครีเอเตอร์ใช้สำหรับสร้าง เผยแพร่โพสต์แนะนำสินค้าขึ้นเพจ Facebook
+      และอัปโหลดวิดีโอสั้นเข้ากล่องแบบร่าง (Inbox Drafts) บนบัญชี TikTok ของผู้ดูแลเอง
       หน้านี้อธิบายว่าแอปเข้าถึงและใช้ข้อมูลอย่างไร
     </p>
 
     <h2>ข้อมูลที่แอปเข้าถึง</h2>
     <ul>
       <li>
+        <strong>ข้อมูลบัญชี TikTok ของผู้ดูแล</strong> ผ่าน TikTok OAuth 2.0
+        และ TikTok API (สิทธิ์ <code>user.info.basic</code> และ <code>video.upload</code>) —
+        เพื่อยืนยันชื่อบัญชี/โปรไฟล์ที่เชื่อมต่อ และอัปโหลดไฟล์วิดีโอเข้า TikTok Inbox Drafts
+        ให้ผู้ดูแลตรวจสอบก่อนเผยแพร่ในแอป TikTok เท่านั้น
+      </li>
+      <li>
         <strong>ข้อมูลเพจ Facebook ของผู้ดูแล</strong> ผ่าน Facebook Graph API
         (สิทธิ์ <code>pages_show_list</code>, <code>pages_read_engagement</code>,
-        <code>pages_manage_posts</code>) — เพื่อเผยแพร่โพสต์ขึ้นเพจของผู้ดูแลเท่านั้น
+        <code>pages_manage_posts</code>, <code>pages_manage_engagement</code>) —
+        เพื่อเผยแพร่โพสต์ Reels รูปภาพ และคอมเมนต์ลิงก์ขึ้นเพจของผู้ดูแลเท่านั้น
       </li>
       <li>
         <strong>ข้อมูลสินค้าสาธารณะจาก Shopee</strong> (ชื่อ รายละเอียด รูปภาพ)
-        จากลิงก์สินค้าที่ผู้ดูแลวางเอง — เพื่อนำมาเรียบเรียงเป็นแคปชั่น
+        จากลิงก์สินค้าที่ผู้ดูแลวางเอง — เพื่อนำมาเรียบเรียงเป็นแคปชั่นและสคริปต์วิดีโอ
       </li>
       <li>
-        <strong>รูปภาพที่ผู้ดูแลอัปโหลดเอง</strong> — จัดเก็บไว้ในเครื่องของผู้ดูแล
-        เพื่อใช้ประกอบโพสต์
+        <strong>รูปภาพและวิดีโอที่ผู้ดูแลสร้างหรืออัปโหลดเอง</strong> —
+        จัดเก็บไว้ในเครื่องของผู้ดูแลเพื่อใช้ประกอบโพสต์และวิดีโอสั้น
       </li>
     </ul>
 
     <h2>การใช้และการจัดเก็บข้อมูล</h2>
     <ul>
-      <li>ข้อมูลถูกใช้เพียงเพื่อสร้าง/เผยแพร่โพสต์ขึ้นเพจ Facebook ของผู้ดูแลเท่านั้น</li>
-      <li>ข้อมูลถูกเก็บไว้ในเครื่อง (local database) ของผู้ดูแล ไม่ได้ส่งให้บุคคลที่สาม</li>
-      <li>แอปไม่ได้เก็บข้อมูลส่วนบุคคลของผู้เข้าชมเพจหรือบุคคลทั่วไป</li>
+      <li>ข้อมูลและ Access/Refresh Token ถูกใช้เพื่ออัปโหลดและเผยแพร่คอนเทนต์ไปยังบัญชี TikTok และเพจ Facebook ของผู้ดูแลเท่านั้น</li>
+      <li>ข้อมูลและโทเค็นถูกเก็บไว้เฉพาะในเครื่อง (local environment / local database) ของผู้ดูแล ไม่มีการขายหรือส่งต่อให้บุคคลที่สาม</li>
+      <li>แอปไม่ได้เก็บข้อมูลส่วนบุคคลของผู้เข้าชมเพจ ผู้ติดตาม หรือบุคคลทั่วไป</li>
     </ul>
 
     <h2>บุคคลที่สาม</h2>
     <p>
-      แอปเชื่อมต่อกับบริการของ Meta (Facebook Graph API) และเรียกดูข้อมูลสาธารณะจาก Shopee
-      การใช้งานเป็นไปตามนโยบายของผู้ให้บริการเหล่านั้น
+      แอปเชื่อมต่อกับบริการของ TikTok (TikTok for Developers API), Meta (Facebook Graph API)
+      และเรียกดูข้อมูลสาธารณะจาก Shopee การใช้งานเป็นไปตามนโยบายความเป็นส่วนตัวของผู้ให้บริการเหล่านั้น
     </p>
 
-    <h2>การลบข้อมูล</h2>
+    <h2>การลบข้อมูลและเพิกถอนสิทธิ์</h2>
     <p>
-      ผู้ดูแลสามารถลบข้อมูลโพสต์และรูปภาพออกจากระบบได้เองทุกเมื่อ
+      ผู้ดูแลสามารถลบไฟล์ข้อมูลโพสต์ วิดีโอ และโทเค็นออกจากเครื่องได้เองทุกเมื่อ
+      รวมถึงสามารถเพิกถอนสิทธิ์การเชื่อมต่อของแอปได้ทันทีในการตั้งค่าบัญชี TikTok หรือ Facebook
       หากต้องการให้ลบข้อมูลที่เกี่ยวข้อง โปรดติดต่อตามอีเมลด้านล่าง
     </p>
 
@@ -76,49 +90,61 @@
 
     <!-- ================= English ================= -->
     <h1>Privacy Policy</h1>
-    <p class="muted">Effective date: 6 July 2026</p>
+    <p class="muted">Effective date: 6 July 2026 &middot; Last updated: 27 December 2026</p>
 
     <p>
-      <strong>ShopCut Auto Post</strong> and <strong>Macraft Auto Post</strong>
-      (the "App") are personal tools used by the page administrator to create and
-      publish product-recommendation posts to the administrator's own Facebook
-      Pages. This page explains what data the App accesses and how it is used.
+      <strong>ShopCut</strong> (<strong>ShopCut Auto Post / ShopCut Studio</strong>)
+      and <strong>Macraft Auto Post</strong> (the "App") are personal desktop tools
+      used by the channel administrator and creator team to create and publish
+      product-recommendation posts to their own Facebook Pages and upload short-form
+      videos as Inbox Drafts to their own TikTok account. This page explains what data
+      the App accesses and how it is used.
     </p>
 
     <h2>Data the App accesses</h2>
     <ul>
       <li>
+        <strong>The administrator's TikTok account data</strong> via TikTok OAuth 2.0
+        and TikTok APIs (<code>user.info.basic</code> and <code>video.upload</code>) —
+        solely to display basic profile info (<code>open_id</code>, display name, avatar)
+        for account verification and to upload video files to the creator's TikTok Inbox
+        as drafts.
+      </li>
+      <li>
         <strong>The administrator's Facebook Page data</strong> via the Facebook
         Graph API (<code>pages_show_list</code>, <code>pages_read_engagement</code>,
-        <code>pages_manage_posts</code>) — solely to publish posts to the
-        administrator's own Pages.
+        <code>pages_manage_posts</code>, <code>pages_manage_engagement</code>) —
+        solely to publish Reels, photo posts, and comments to the administrator's own Pages.
       </li>
       <li>
         <strong>Public product data from Shopee</strong> (title, description,
-        image) from product links the administrator provides — to compose captions.
+        image) from product links the administrator provides — to compose captions
+        and video scripts.
       </li>
       <li>
-        <strong>Images uploaded by the administrator</strong> — stored locally and
-        used only to accompany posts.
+        <strong>Images and videos created or uploaded by the administrator</strong> —
+        stored locally and used only to accompany posts and short-form videos.
       </li>
     </ul>
 
     <h2>Use and storage</h2>
     <ul>
-      <li>Data is used only to create/publish posts to the administrator's own Facebook Pages.</li>
-      <li>Data is stored locally on the administrator's machine and is not shared with third parties.</li>
-      <li>The App does not collect personal data from page visitors or the public.</li>
+      <li>Data and OAuth tokens are used strictly to upload/publish content to the administrator's own TikTok account and Facebook Pages.</li>
+      <li>Data and credentials are stored locally on the administrator's machine and are never sold or shared with third parties.</li>
+      <li>The App does not collect personal data from page visitors, followers, or the general public.</li>
     </ul>
 
     <h2>Third parties</h2>
     <p>
-      The App connects to Meta services (Facebook Graph API) and reads public data
-      from Shopee, subject to those providers' policies.
+      The App connects to TikTok services (TikTok for Developers API), Meta services
+      (Facebook Graph API), and reads public product data from Shopee, subject to those
+      providers' respective privacy policies.
     </p>
 
-    <h2>Data deletion</h2>
+    <h2>Data deletion &amp; revoking access</h2>
     <p>
-      The administrator can delete posts and images from the system at any time.
+      The administrator can delete local posts, videos, and OAuth tokens at any time,
+      and may revoke app permissions directly via TikTok or Facebook account settings.
       To request deletion of related data, contact the email below.
     </p>
 
