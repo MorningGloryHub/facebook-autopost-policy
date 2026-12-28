@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShopCut — รวมพิกัดสินค้าของแท้ (ทางลัดสายช้อป)</title>
+    <meta
+      name="description"
+      content="ShopCut ทางลัดสายช้อป รวมพิกัดสินค้าของแท้ ประกันศูนย์ คัดสรรจากคลิปสั้น TikTok และ Facebook Reels"
+    />
+    <style>
+      :root {
+        --bg: #0b1120;
+        --bg-soft: #131c33;
+        --card: #16213a;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --coral-1: #ff3b30;
+        --coral-2: #ff8c00;
+        --cyan: #00e5ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", "Prompt", Tahoma, sans-serif;
+        background: radial-gradient(circle at top center, #182547 0%, var(--bg) 55%);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.55;
+      }
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 28px 16px 56px;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 22px;
+      }
+      .avatar {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(0, 229, 255, 0.45);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+      .brand {
+        margin: 12px 0 4px;
+        font-size: 1.65rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand span { color: var(--cyan); }
+      .sub {
+        margin: 0 auto;
+        max-width: 460px;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+      .social-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .social-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid var(--border);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .social-pill:hover { background: rgba(255, 255, 255, 0.13); }
+      .search-box {
+        position: sticky;
+        top: 10px;
+        z-index: 20;
+        background: rgba(11, 17, 32, 0.88);
+        backdrop-filter: blur(12px);
+        padding: 10px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        margin-bottom: 16px;
+      }
+      .search-input {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 11px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #0f172a;
+        color: var(--text);
+        font-size: 0.95rem;
+        outline: none;
+      }
+      .search-input:focus { border-color: var(--cyan); }
+      .pills {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-top: 10px;
+        scrollbar-width: none;
+      }
+      .pills::-webkit-scrollbar { display: none; }
+      .pill {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--muted);
+        padding: 6px 13px;
+        border-radius: 999px;
+        font-size: 0.83rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .pill.active {
+        background: rgba(0, 229, 255, 0.16);
+        border-color: var(--cyan);
+        color: var(--cyan);
+      }
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 14px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      }
+      .card-media {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #ffffff;
+        flex-shrink: 0;
+      }
+      .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .thumb-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0b1120;
+        font-weight: 800;
+      }
+      .code-badge {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        background: rgba(11, 17, 32, 0.9);
+        color: var(--cyan);
+        border: 1px solid rgba(0, 229, 255, 0.5);
+        font-size: 0.72rem;
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 7px;
+        letter-spacing: 0.03em;
+      }
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 4px;
+      }
+      .cat-tag {
+        font-size: 0.74rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .price-tag {
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: #ffb347;
+      }
+      .card-title {
+        margin: 0 0 4px;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+      .card-summary {
+        margin: 0 0 6px;
+        font-size: 0.84rem;
+        color: #cbd5e1;
+      }
+      .warranty {
+        margin: 0 0 10px;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .cta-btn {
+        display: block;
+        text-align: center;
+        padding: 10px 14px;
+        border-radius: 11px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.9rem;
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--coral-1), var(--coral-2));
+        box-shadow: 0 6px 16px rgba(255, 90, 31, 0.3);
+      }
+      .cta-btn:hover { filter: brightness(1.06); }
+      .empty {
+        display: none;
+        text-align: center;
+        padding: 36px 16px;
+        color: var(--muted);
+      }
+      .footer {
+        margin-top: 32px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .footer a {
+        color: var(--cyan);
+        text-decoration: none;
+      }
+      @media (max-width: 480px) {
+        .card {
+          grid-template-columns: 1fr;
+        }
+        .card-media {
+          width: 100%;
+          height: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="header">
+        <img class="avatar" src="shopcut-logo.jpg" alt="ShopCut Logo" />
+        <h1 class="brand">Shop<span>Cut</span></h1>
+        <p class="sub">
+          ทางลัดสายช้อป ⚡ รวมพิกัดสินค้าของแท้ ประกันศูนย์ จากคลิปสั้น TikTok &amp; Facebook Reels
+        </p>
+        <div class="social-row">
+          <a
+            class="social-pill"
+            href="https://www.facebook.com/CreateShopCut"
+            target="_blank"
+            rel="noopener noreferrer"
+          >📘 เพจ Facebook: ShopCut</a>
+        </div>
+      </header>
+
+      <section class="search-box" aria-label="ค้นหาสินค้า">
+        <input
+          id="q"
+          class="search-input"
+          type="search"
+          placeholder="🔍 ค้นหารหัสสินค้า (เช่น P004) หรือชื่อสินค้า..."
+          autocomplete="off"
+        />
+        <div class="pills" id="pills">
+        <button class="pill active" data-cat="ทั้งหมด">ทั้งหมด</button>
+        <button class="pill" data-cat="ท่องเที่ยว &amp; ไลฟ์สไตล์">ท่องเที่ยว &amp; ไลฟ์สไตล์</button>
+        <button class="pill" data-cat="ไอที &amp; คอมพิวเตอร์">ไอที &amp; คอมพิวเตอร์</button>
+        </div>
+      </section>
+
+      <section class="list" id="list">
+      <article class="card" id="P004" data-cat="ท่องเที่ยว &amp; ไลฟ์สไตล์" data-search="p004 aviva กระเป๋าเดินทางล้อลาก อเนกประสงค์ ชาร์จ usb ได้ (20/24/28 นิ้ว) กระเป๋าเดินทางฟังก์ชันโหด! ชาร์จ usb + วางแก้วพับได้ เริ่มแค่ ฿626 ท่องเที่ยว &amp; ไลฟ์สไตล์ travel &amp; luggage / carry-on suitcase">
+        <div class="card-media">
+          <span class="code-badge">P004</span>
+          <img src="thumbs/p004.jpg" alt="AVIVA กระเป๋าเดินทางล้อลาก อเนกประสงค์ ชาร์จ USB ได้ (20/24/28 นิ้ว)" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ท่องเที่ยว &amp; ไลฟ์สไตล์</span>
+            <span class="price-tag">เริ่มต้น ฿626</span>
+          </div>
+          <h2 class="card-title">AVIVA กระเป๋าเดินทางล้อลาก อเนกประสงค์ ชาร์จ USB ได้ (20/24/28 นิ้ว)</h2>
+          <p class="card-summary">กระเป๋าเดินทางฟังก์ชันโหด! ชาร์จ USB + วางแก้วพับได้ เริ่มแค่ ฿626</p>
+          <p class="warranty">🛡️ รับประกัน 3 ปี • ส่งฟรี + เก็บเงินปลายทาง</p>
+          <a class="cta-btn" href="https://s.shopee.co.th/3qPm8wC7EQ" target="_blank" rel="noopener noreferrer nofollow">
+            🛒 ไปที่พิกัดสินค้า (Shopee) ↗
+          </a>
+        </div>
+      </article>
+      <article class="card" id="P003" data-cat="ไอที &amp; คอมพิวเตอร์" data-search="p003 intel core ultra 7 270k plus (lga 1851) intel core ultra 7 270k plus 24 คอร์ 5.5 ghz ตัวคุ้มสายเกม+ตัดต่อ+ai! ไอที &amp; คอมพิวเตอร์ pc hardware / desktop processor (cpu)">
+        <div class="card-media">
+          <span class="code-badge">P003</span>
+          <img src="thumbs/p003.jpg" alt="Intel Core Ultra 7 270K Plus (LGA 1851)" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ไอที &amp; คอมพิวเตอร์</span>
+            <span class="price-tag">เริ่มต้น ฿9,870</span>
+          </div>
+          <h2 class="card-title">Intel Core Ultra 7 270K Plus (LGA 1851)</h2>
+          <p class="card-summary">Intel Core Ultra 7 270K Plus 24 คอร์ 5.5 GHz ตัวคุ้มสายเกม+ตัดต่อ+AI!</p>
+          <p class="warranty">🛡️ ของแท้ 100% จาก Advice Official Shop ประกันศูนย์ 3 ปี</p>
+          <a class="cta-btn" href="https://s.shopee.co.th/AKdFly5MqY" target="_blank" rel="noopener noreferrer nofollow">
+            🛒 ไปที่พิกัดสินค้า (Shopee) ↗
+          </a>
+        </div>
+      </article>
+      <article class="card" id="P002" data-cat="ไอที &amp; คอมพิวเตอร์" data-search="p002 zotac gaming geforce rtx 5060 twin edge plus 8gb gddr7 zotac gaming rtx 5060 twin edge plus 8gb gddr7 การ์ดจอรุ่นใหม่ตัวคุ้ม อัปเกรดง่าย! ไอที &amp; คอมพิวเตอร์ pc hardware / gaming graphics card (vga)">
+        <div class="card-media">
+          <span class="code-badge">P002</span>
+          <img src="thumbs/p002.jpg" alt="ZOTAC GAMING GeForce RTX 5060 Twin Edge Plus 8GB GDDR7" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ไอที &amp; คอมพิวเตอร์</span>
+            <span class="price-tag">เริ่มต้น ฿19,360</span>
+          </div>
+          <h2 class="card-title">ZOTAC GAMING GeForce RTX 5060 Twin Edge Plus 8GB GDDR7</h2>
+          <p class="card-summary">ZOTAC GAMING RTX 5060 Twin Edge Plus 8GB GDDR7 การ์ดจอรุ่นใหม่ตัวคุ้ม อัปเกรดง่าย!</p>
+          <p class="warranty">🛡️ ของแท้ 100% จาก Advice Official Shop มีประกันศูนย์</p>
+          <a class="cta-btn" href="https://s.shopee.co.th/Lptcuy0vJ" target="_blank" rel="noopener noreferrer nofollow">
+            🛒 ไปที่พิกัดสินค้า (Shopee) ↗
+          </a>
+        </div>
+      </article>
+      <article class="card" id="P001" data-cat="ไอที &amp; คอมพิวเตอร์" data-search="p001 klevv cras v rgb white ddr5 6000mhz 32gb (16gbx2) klevv cras v rgb white ddr5 6000mhz 32gb (16gbx2) ตัวจบสายจัดคอมสีขาว! ไอที &amp; คอมพิวเตอร์ pc hardware / ddr5 gaming ram">
+        <div class="card-media">
+          <span class="code-badge">P001</span>
+          <img src="thumbs/p001.jpg" alt="KLEVV CRAS V RGB White DDR5 6000MHz 32GB (16GBx2)" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ไอที &amp; คอมพิวเตอร์</span>
+            <span class="price-tag">เช็กราคาล่าสุด</span>
+          </div>
+          <h2 class="card-title">KLEVV CRAS V RGB White DDR5 6000MHz 32GB (16GBx2)</h2>
+          <p class="card-summary">KLEVV CRAS V RGB White DDR5 6000MHz 32GB (16GBx2) ตัวจบสายจัดคอมสีขาว!</p>
+          <p class="warranty">🛡️ ของแท้ 100% ประกันศูนย์ Lifetime (LT)</p>
+          <a class="cta-btn" href="https://s.shopee.co.th/80FKtuWVct" target="_blank" rel="noopener noreferrer nofollow">
+            🛒 ไปที่พิกัดสินค้า (Shopee) ↗
+          </a>
+        </div>
+      </article>
+      </section>
+      <p class="empty" id="empty">ไม่พบสินค้าที่ค้นหา ลองพิมพ์รหัสอื่น เช่น P004 หรือเลือก "ทั้งหมด"</p>
+
+      <footer class="footer">
+        <p>อัปเดตล่าสุด: 28/12/2026 10:37 น. &middot; ลิงก์ทั้งหมดเป็นลิงก์ Affiliate พาตรงไปร้านค้าบน Shopee</p>
+        <p>
+          <a href="index.html">Home</a> &middot;
+          <a href="terms-of-service.html">Terms of Service</a> &middot;
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      const qEl = document.getElementById("q");
+      const pills = Array.from(document.querySelectorAll(".pill"));
+      const cards = Array.from(document.querySelectorAll(".card"));
+      const emptyEl = document.getElementById("empty");
+      let activeCat = "ทั้งหมด";
+
+      function applyFilter() {
+        const q = (qEl.value || "").trim().toLowerCase();
+        let shown = 0;
+        for (const card of cards) {
+          const matchCat = activeCat === "ทั้งหมด" || card.dataset.cat === activeCat;
+          const matchQ = !q || (card.dataset.search || "").includes(q);
+          const ok = matchCat && matchQ;
+          card.style.display = ok ? "" : "none";
+          if (ok) shown++;
+        }
+        emptyEl.style.display = shown === 0 ? "block" : "none";
+      }
+
+      qEl.addEventListener("input", applyFilter);
+      for (const p of pills) {
+        p.addEventListener("click", () => {
+          activeCat = p.dataset.cat;
+          pills.forEach((b) => b.classList.toggle("active", b === p));
+          applyFilter();
+        });
+      }
+      // Support direct hash jump e.g. links.html#P004
+      if (location.hash) {
+        const code = location.hash.replace("#", "").trim();
+        if (code && document.getElementById(code)) {
+          qEl.value = code;
+          applyFilter();
+        }
+      }
+    </script>
+  </body>
+</html>
