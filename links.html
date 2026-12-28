@@ -140,6 +140,28 @@
         border-radius: 18px;
         padding: 12px;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+        scroll-margin-top: 132px;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      }
+      .card.highlight {
+        border-color: var(--cyan);
+        box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.45), 0 12px 32px rgba(0, 229, 255, 0.22);
+        transform: translateY(-2px);
+      }
+      .target-pill {
+        display: none;
+        align-self: flex-start;
+        margin-bottom: 6px;
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 800;
+        background: rgba(0, 229, 255, 0.16);
+        border: 1px solid rgba(0, 229, 255, 0.55);
+        color: var(--cyan);
+      }
+      .card.highlight .target-pill {
+        display: inline-block;
       }
       .card-media {
         position: relative;
@@ -297,6 +319,7 @@
           <img src="thumbs/p004.jpg" alt="AVIVA กระเป๋าเดินทางล้อลาก อเนกประสงค์ ชาร์จ USB ได้ (20/24/28 นิ้ว)" loading="lazy" />
         </div>
         <div class="card-body">
+          <span class="target-pill">⭐ สินค้าที่คุณเลือก</span>
           <div class="meta-row">
             <span class="cat-tag">ท่องเที่ยว &amp; ไลฟ์สไตล์</span>
             <span class="price-tag">เริ่มต้น ฿626</span>
@@ -315,6 +338,7 @@
           <img src="thumbs/p003.jpg" alt="Intel Core Ultra 7 270K Plus (LGA 1851)" loading="lazy" />
         </div>
         <div class="card-body">
+          <span class="target-pill">⭐ สินค้าที่คุณเลือก</span>
           <div class="meta-row">
             <span class="cat-tag">ไอที &amp; คอมพิวเตอร์</span>
             <span class="price-tag">เริ่มต้น ฿9,870</span>
@@ -333,6 +357,7 @@
           <img src="thumbs/p002.jpg" alt="ZOTAC GAMING GeForce RTX 5060 Twin Edge Plus 8GB GDDR7" loading="lazy" />
         </div>
         <div class="card-body">
+          <span class="target-pill">⭐ สินค้าที่คุณเลือก</span>
           <div class="meta-row">
             <span class="cat-tag">ไอที &amp; คอมพิวเตอร์</span>
             <span class="price-tag">เริ่มต้น ฿19,360</span>
@@ -351,6 +376,7 @@
           <img src="thumbs/p001.jpg" alt="KLEVV CRAS V RGB White DDR5 6000MHz 32GB (16GBx2)" loading="lazy" />
         </div>
         <div class="card-body">
+          <span class="target-pill">⭐ สินค้าที่คุณเลือก</span>
           <div class="meta-row">
             <span class="cat-tag">ไอที &amp; คอมพิวเตอร์</span>
             <span class="price-tag">เช็กราคาล่าสุด</span>
@@ -367,7 +393,7 @@
       <p class="empty" id="empty">ไม่พบสินค้าที่ค้นหา ลองพิมพ์รหัสอื่น เช่น P004 หรือเลือก "ทั้งหมด"</p>
 
       <footer class="footer">
-        <p>อัปเดตล่าสุด: 28/12/2026 10:37 น. &middot; ลิงก์ทั้งหมดเป็นลิงก์ Affiliate พาตรงไปร้านค้าบน Shopee</p>
+        <p>อัปเดตล่าสุด: 28/12/2026 10:45 น. &middot; ลิงก์ทั้งหมดเป็นลิงก์ Affiliate พาตรงไปร้านค้าบน Shopee</p>
         <p>
           <a href="index.html">Home</a> &middot;
           <a href="terms-of-service.html">Terms of Service</a> &middot;
@@ -404,14 +430,38 @@
           applyFilter();
         });
       }
-      // Support direct hash jump e.g. links.html#P004
-      if (location.hash) {
-        const code = location.hash.replace("#", "").trim();
-        if (code && document.getElementById(code)) {
-          qEl.value = code;
-          applyFilter();
+      function focusProduct(rawCode) {
+        const code = (rawCode || "").replace(/^#/, "").trim().toUpperCase();
+        if (!code) return;
+        const target = cards.find((c) => c.id.toUpperCase() === code);
+        if (!target) return;
+
+        // Ensure full list is visible so user sees target in context + other deals
+        activeCat = "ทั้งหมด";
+        qEl.value = "";
+        pills.forEach((b) => b.classList.toggle("active", b.dataset.cat === "ทั้งหมด"));
+        applyFilter();
+
+        cards.forEach((c) => c.classList.remove("highlight"));
+        target.classList.add("highlight");
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+
+      function focusFromUrl() {
+        const params = new URLSearchParams(location.search);
+        const paramCode = params.get("p") || params.get("id") || params.get("product");
+        if (paramCode) {
+          focusProduct(paramCode);
+        } else if (location.hash) {
+          focusProduct(location.hash);
         }
       }
+
+      window.addEventListener("hashchange", () => focusProduct(location.hash));
+      window.addEventListener("load", focusFromUrl);
+      focusFromUrl();
     </script>
   </body>
 </html>
